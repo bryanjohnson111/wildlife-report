@@ -1,0 +1,38 @@
+@font-face{font-family:Gabarito;src:url(gabarito.ttf);font-weight:400 900;font-display:swap}
+@font-face{font-family:Figtree;src:url(figtree.ttf);font-weight:300 900;font-display:swap}
+:root{--bg:#eef1f4;--panel:#fff;--ink:#16202b;--soft:#51606f;--line:#cbd4dc;--night:#14212e;--sun:#f0a63c;
+ --mammals:#c98a5a;--birds:#5b9bd1;--reptiles:#8aa845;--amphibians:#45a583;--fish:#3f8fa3;--insects:#e2b23a;--spiders:#a0746a;--sea-life:#d9788a}
+@media(prefers-color-scheme:dark){:root{--bg:#0e161e;--panel:#18232e;--ink:#e8edf2;--soft:#a3b1be;--line:#30404f;--night:#0a121a}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,sans-serif}
+h1,h2,h3{font-family:Gabarito,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+a{color:inherit}img{display:block;max-width:100%}:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.top{background:var(--night);color:#f2f6f9;padding:44px 0 34px}
+.top h1{font-size:clamp(2.6rem,8vw,5rem);font-weight:800;letter-spacing:-.02em}.top p{margin:.5rem 0 0;color:#bccad6;max-width:50ch}
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.tools input,.tools select{font:inherit;color:#16202b;background:#fff;border:0;border-radius:6px;padding:12px 14px;min-height:48px;min-width:0}
+.tools input{flex:1 1 280px}.tools select{flex:0 1 240px}
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:26px 0}
+.group{display:flex;align-items:center;gap:10px;font:600 1rem/1.15 Figtree,sans-serif;text-align:left;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-left:8px solid var(--c,var(--sun));border-radius:6px;padding:10px 12px;min-height:50px;cursor:pointer}
+.group b{margin-left:auto;font-weight:500;color:var(--soft);font-variant-numeric:tabular-nums}
+.group[aria-pressed=true]{background:var(--night);color:#fff}.group[aria-pressed=true] b{color:#bccad6}
+.count{color:var(--soft);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px;padding:0;margin:0;list-style:none}
+.card{height:100%;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-bottom:6px solid var(--c)}
+.card:hover h3{text-decoration:underline;text-underline-offset:3px}
+.card div{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}.card h3{font-size:1.3rem;font-weight:700}
+.card p{margin:0;color:var(--soft);font-size:.97rem}.card .where{color:var(--ink);font-weight:600;font-size:.92rem;margin-top:auto}.card .by{font-size:.88rem}
+@media(min-width:640px){.lead{grid-column:span 2;grid-row:span 2}.lead img{flex:1;min-height:380px;aspect-ratio:auto;height:0}.lead .card div{flex:none}.lead h3{font-size:2.1rem}}
+.more{display:block;margin:28px auto;font:600 1rem Figtree;padding:13px 26px;border-radius:6px;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+footer{color:var(--soft);font-size:.92rem;border-top:1px solid var(--line);margin-top:48px;padding:22px 0 40px}
+/* photo page */
+.bar{background:var(--night);color:#fff;padding:14px 0}.bar a{font:800 1.3rem Gabarito;text-decoration:none}
+.stage{background:var(--night);border-bottom:8px solid var(--c)}.stage img{margin:0 auto;width:auto;height:auto;max-height:82vh}
+.body{display:grid;grid-template-columns:8fr minmax(250px,4fr);gap:44px;margin-top:30px}
+.body h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;letter-spacing:-.015em}.sci{font-style:italic;color:var(--soft);margin:.3rem 0 1.2rem}
+.body section p{max-width:65ch}.cap{font-size:1.2rem}.body h2{font-size:1.4rem;margin-top:28px}
+dl{margin:0}dl div{padding:10px 0;border-bottom:1px solid var(--line)}dt{color:var(--soft);font-size:.9rem}dd{margin:0;font-weight:700}
+.credit{margin-top:22px;padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:.95rem}.credit p{margin:.5rem 0 0}
+@media(max-width:760px){.body{grid-template-columns:1fr;gap:24px}.groups{grid-template-columns:repeat(2,1fr)}}

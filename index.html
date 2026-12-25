@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wildlife Report</title><meta name="description" content="Five new photos of wild animals every day, from people watching wildlife around the world."><link rel="stylesheet" href="style.css"></head><body>
+<header class="top"><div class="wrap"><h1>Wildlife Report</h1><p>Five new photos of wild animals every day, from people watching wildlife around the world.</p>
+<div class="tools" id="tools"><input id="q" type="search" placeholder="Search by animal, place or photographer" aria-label="Search by animal, place or photographer">
+<select id="country" aria-label="Country"><option value="">Any country</option></select></div></div></header>
+<main class="wrap"><nav class="groups" aria-label="Animal groups"><button class="group" data-g="" aria-pressed="true">All wildlife<b></b></button><button class="group" data-g="mammals" style="--c:var(--mammals)" aria-pressed="false">Mammals<b></b></button><button class="group" data-g="birds" style="--c:var(--birds)" aria-pressed="false">Birds<b></b></button><button class="group" data-g="reptiles" style="--c:var(--reptiles)" aria-pressed="false">Reptiles<b></b></button><button class="group" data-g="amphibians" style="--c:var(--amphibians)" aria-pressed="false">Amphibians<b></b></button><button class="group" data-g="fish" style="--c:var(--fish)" aria-pressed="false">Fish<b></b></button><button class="group" data-g="insects" style="--c:var(--insects)" aria-pressed="false">Insects<b></b></button><button class="group" data-g="spiders" style="--c:var(--spiders)" aria-pressed="false">Spiders &amp; Scorpions<b></b></button><button class="group" data-g="sea-life" style="--c:var(--sea-life)" aria-pressed="false">Shells &amp; Sea Life<b></b></button></nav><p class="count" id="count" role="status">Loading photos</p><ul class="grid" id="grid"></ul><button class="more" id="more" hidden>Show more photos</button></main>
+<footer><div class="wrap">Photos belong to the photographers credited on each page and are shared under Creative Commons licences through iNaturalist.</div></footer>
+<script>
+const $=s=>document.querySelector(s),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let all=[],g='',shown=49;
+function draw(){
+ const q=$('#q').value.toLowerCase().split(/\s+/).filter(Boolean),co=$('#country').value;
+ const base=all.filter(r=>q.every(w=>r.x.includes(w))&&(!co||r.country===co));
+ document.querySelectorAll('.group').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.g===g);b.querySelector('b').textContent=base.filter(r=>!b.dataset.g||r.group===b.dataset.g).length});
+ const hit=base.filter(r=>!g||r.group===g);
+ $('#count').textContent=hit.length?hit.length+(hit.length===1?' photo':' photos')+', newest first':'No photos match. Try fewer words or another group.';
+ $('#grid').innerHTML=hit.slice(0,shown).map((r,i)=>{const lead=!i&&hit.length>3;return `<li${lead?' class="lead"':''}><a class="card" style="--c:var(--${r.group})" href="p/${r.slug}.html"><img src="${lead?'img':'thumb'}/${r.slug}.webp" alt="${esc(r.alt)}"${i>5?' loading="lazy"':''}><div><h3>${esc(r.name)}</h3><p>${esc(r.caption)}</p><p class="where">${esc(r.where)}</p><p class="by">Photo by ${esc(r.by)}</p></div></a></li>`}).join('');
+ $('#more').hidden=hit.length<=shown;
+}
+fetch('photos.json').then(r=>r.json()).then(d=>{all=d;[...new Set(d.map(r=>r.country))].sort().forEach(c=>$('#country').add(new Option(c,c)));draw()}).catch(()=>$('#count').textContent='The photos could not be loaded. Please refresh the page.');
+$('#tools').oninput=()=>{shown=49;draw()};$('#more').onclick=()=>{shown+=48;draw()};
+document.querySelectorAll('.group').forEach(b=>b.onclick=()=>{g=b.dataset.g;shown=49;draw()});
+</script></body></html>
